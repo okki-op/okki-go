@@ -1,0 +1,49 @@
+{
+  "name": "@okki-global/okki-go",
+  "version": "1.4.0",
+  "description": "OKKI Go is a B2B prospecting engine for AI agents and sales teams.",
+  "main": "bin/install.js",
+  "bin": {
+    "okki-go": "bin/install.js",
+    "OKKIGo": "bin/install.js"
+  },
+  "scripts": {
+    "test": "node bin/install.js --help",
+    "generate:channels": "node scripts/generate-channel-packages.js",
+    "check:channels": "node scripts/generate-channel-packages.js --check",
+    "publish:channels": "bash scripts/publish-channel-packages.sh"
+  },
+  "keywords": [
+    "OKKI Go",
+    "okki-go",
+    "okki",
+    "B2B prospecting",
+    "AI prospecting",
+    "AI agents",
+    "sales teams",
+    "lead generation",
+    "outbound sales",
+    "decision-maker contacts",
+    "sales automation",
+    "prospecting engine"
+  ],
+  "author": "Okki AI",
+  "license": "MIT",
+  "homepage": "https://go.okki.ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okki-op/okki-go.git"
+  },
+  "bugs": {
+    "url": "https://github.com/okki-op/okki-go"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "bin/",
+    "skill/",
+    "INSTALL.md",
+    "README.md"
+  ]
+}
