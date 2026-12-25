@@ -1,0 +1,20 @@
+# Local planning/design artifacts. These should stay out of the
+# standalone okki-go repository when this skill directory is published.
+.planning/
+docs/
+channel-packages/packages/
+
+# Local/runtime noise.
+.DS_Store
+node_modules/
+coverage/
+results/
+.tmp/
+*.log
+
+# Local Python environments and release artifacts.
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "okki-go"
+dynamic = ["version"]
+description = "Install the OKKI Go prospecting skill for Codex, Claude Code, Cursor and other AI agents."
+readme = "PYPI.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Okki AI"}]
+keywords = ["okki-go", "agent-skills", "prospecting"]
+
+[project.urls]
+Homepage = "https://go.okki.ai/"
+Repository = "https://github.com/okki-op/okki-go"
+
+[project.scripts]
+okki-go = "okki_go:main"
+
+[project.optional-dependencies]
+node = ["nodejs-wheel-binaries==24.19.0"]
+
+[tool.hatch.version]
+path = "package.json"
+pattern = '"version"\s*:\s*"(?P<version>\d+\.\d+\.\d+)"'
+
+# Keep the same relative paths for bin/install.js and ../skill in both archives.
+[tool.hatch.build]
+include = [
+  "/python/okki_go/*.py",
+  "/bin/install.js",
+  "/skill/SKILL.md",
+  "/skill/references/*.md",
+  "/skill/scripts/README.md",
+  "/skill/scripts/*.sh",
+  "/skill/scripts/*.js",
+  "/skill/scripts/lib/*.js",
+  "/skill/scripts/test/*.test.js",
+  "/package.json",
+]
+
+[tool.hatch.build.targets.wheel]
+exclude = ["/package.json"]
+
+[tool.hatch.build.targets.wheel.sources]
+"python" = ""
+"bin" = "okki_go/bin"
+"skill" = "okki_go/skill"
